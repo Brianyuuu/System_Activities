@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\caption{Parent Flows and Mainstream Strategy News}
+\label{tab:strategy_news_reg}
+{\small OLS with year fixed effects; standard errors clustered by firm}\\[4pt]
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & Parents entering & Parents exiting & Churn & Enter share & Exit share & Churn share \\
+\midrule
+Strategy news (mainstream) & 10.86$^{***}$ & 15.94$^{***}$ & 26.81$^{***}$ & 0.0296$^{***}$ & 0.0650$^{***}$ & 0.0946$^{***}$ \\
+ & (1.66) & (1.82) & (3.22) & (0.0044) & (0.0106) & (0.0128) \\
+Mean of $y$ without strategy news & 43.18 & 41.60 & 84.78 & 0.1655 & 0.1761 & 0.3416 \\
+Observations & 27,310 & 27,310 & 27,310 & 27,310 & 27,310 & 27,310 \\
+Firm-years with strategy news & 1,142 & 1,142 & 1,142 & 1,142 & 1,142 & 1,142 \\
+Firms & 1,939 & 1,939 & 1,939 & 1,939 & 1,939 & 1,939 \\
+$R^2$ & 0.0397 & 0.0172 & 0.0272 & 0.0867 & 0.0134 & 0.0362 \\
+\midrule
+Year fixed effects & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\\[4pt]
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes.} Each column regresses the outcome on a 0/1 indicator for strategy news and year fixed effects, with no other controls. Strategy news equals one if the firm-year has at least one RavenPack headline from a mainstream source coded as a strategy shift or positioning change. The sample is firm-years from 2000 with RavenPack coverage and non-missing parent flows. Parents entering and exiting are counts, churn is entering plus exiting, and shares divide each by $n_{\mathrm{parent}}$ in $t$. Standard errors clustered by firm are in parentheses. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.
+\end{minipage}
+\end{table}

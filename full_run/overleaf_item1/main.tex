@@ -22,10 +22,10 @@
 activities a firm reports in year $t$. Parent flows are \emph{parents entering} (parents in $t$ not
 in $t-1$) and \emph{parents exiting} (parents in $t-1$ not in $t$); flows are missing in a firm's
 first observed year and when year $t-1$ is not observed. Enter and exit shares divide the flow by
-$n_{\mathrm{parent}}$ in $t$. The difference-in-differences and event-study regressions add $\ln(\text{Item 1 words})$ as a control, since
+$n_{\mathrm{parent}}$ in $t$. The difference-in-differences, event-study, and uniqueness regressions add $\ln(\text{Item 1 words})$ as a control, since
 longer business descriptions mechanically list more activities. This control is used in the
-difference-in-differences and event-study sections; the descriptive figures and the final
-section (uniqueness and financial performance) do not use it.
+difference-in-differences, event-study, and uniqueness and financial performance sections; the
+descriptive figures do not use it.
 
 \section{Descriptive Evidence}
 
@@ -81,7 +81,7 @@ with firm $\times$ cohort and year $\times$ cohort fixed effects and standard er
 
 \section{Event Studies}
 
-Event studies use a $\pm6$-year window with event time $-1$ omitted, the same stacked design and
+Event studies (one per event in Table~\ref{tab:did_item1}) use a $\pm6$-year window with event time $-1$ omitted, the same stacked design and
 the same Item 1 control. Bars are 95\% confidence intervals with firm-clustered standard errors;
 panel subtitles report the number of treated events and the $p$-values of joint tests that the
 pre-event ($-6$ to $-2$) and post-event ($0$ to $+6$) coefficients are zero.
@@ -117,14 +117,91 @@ pre-event ($-6$ to $-2$) and post-event ($0$ to $+6$) coefficients are zero.
 \label{fig:es_strategy_news}
 \end{figure}
 
+\section{Parent Flows and Strategy News}
+
+Figure~\ref{fig:strategy_news} compares average parent flows in firm-years with and without strategy
+news. Strategy news equals one if the firm-year has at least one headline from a mainstream source
+(Bloomberg, \textit{Wall Street Journal}/Dow Jones, \textit{New York Times}, \textit{Financial Times}, Reuters,
+AP, CNBC, Forbes, Fortune, and similar outlets) in RavenPack that an LLM (Gemini 3.8 Flash) codes as the
+firm itself changing its strategy or market positioning; renames of subsidiaries, units and products,
+brand or product launches, marketing campaigns, restructuring and asset swaps are excluded. The sample is
+the firm-years from 2000 with non-missing $n_{\mathrm{parent}}$ and RavenPack news coverage. Parents entering
+and exiting are counts, churn is entering plus exiting, and the shares divide each by $n_{\mathrm{parent}}$ in $t$;
+flows are missing in a firm's first observed year and when year $t-1$ is not observed. Bars are group
+means and whiskers are 95\% confidence intervals with standard errors clustered by firm. No controls or
+fixed effects are applied in the figure.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{strategy_news/strategy_news_main_v3_flow_means.png}
+\caption{Average parent flows by mainstream strategy news.}
+\label{fig:strategy_news}
+\end{figure}
+
+Table~\ref{tab:strategy_news_reg} regresses each outcome on the strategy-news indicator and year fixed
+effects, with standard errors clustered by firm.
+
+\input{tables/strategy_news_flow_reg}
+
 \section{Uniqueness and Financial Performance}
 
-Table~\ref{tab:dist_fin} relates financial ratios in year $t$ and $t+1$ to how far a firm's
+Table~\ref{tab:dist_fin} relates financial ratios in years $t+1$ and $t+2$ to how far a firm's
 business description lies from its closest peers in the same year. \texttt{dist\_top5} and
 \texttt{dist\_top10} are the average embedding distances between the firm's Item 1 text and its
 5 and 10 closest peers (larger values mean a more distinctive description). The regressions are plain
-firm-year panel regressions (no stacking) with firm and year fixed effects and no other controls;
-standard errors are clustered by firm.
+firm-year panel regressions (no stacking) with firm and year fixed effects and the same
+$\ln(\text{Item 1 words})$ control; standard errors are clustered by firm.
 
 \input{tables/financial_dist}
+
+\section{Themes in Business Activities over Time}
+
+Vertical axis is average parents count of each theme among all firms. 
+
+Each parent activity is assigned zero or more theme labels by an LLM judge that reads only the parent
+label (broad, generic parents receive no theme). Figure~\ref{fig:theme6} plots, by calendar year, the
+average number of distinct parents per firm-year that carry each theme: health, energy, AI, and the
+three ESG pillars (environment, social, governance), where a parent may carry several themes.
+Shaded bands mark relevant periods: the COVID-19 years (2020--2022) for health, the shale revolution
+(2008--2014) for energy, and the years after the release of ChatGPT (2023 onward) for AI. No band is
+shown for the ESG pillars. Each panel has its own vertical axis. Early years (1993--1995) rest on
+small samples, and 2025 is incomplete.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{events/theme6_parents_per_firm_by_year.png}
+\caption{Average number of theme-labelled parents per firm-year, 1993--2025.}
+\label{fig:theme6}
+\end{figure}
+
+\subsection{Strict Event Themes}
+
+Some of the movements in Figure~\ref{fig:theme6} reflect changes in 10-K disclosure rules rather than events
+(Item 1A risk factors leaving Item 1 in 2005, the human-capital disclosure requirement of Regulation S-K
+Item 101(c) in late 2020, and Item 1C cybersecurity leaving Item 1 in 2023). Figure~\ref{fig:theme_strict}
+therefore uses three narrowly defined themes tied to identifiable shocks. \emph{COVID-19} covers 33 hand-picked
+parents (remote and hybrid work, health screenings, hygiene and disinfection, contactless service, curbside
+pickup, virtual meetings, COVID-19 task forces, quarantine and pandemic sick leave, vaccination, contact
+tracing, and similar); human-resources, DEI and generic occupational health-and-safety parents are excluded
+because their 2020 jump coincides with the human-capital rule. \emph{LLM / generative AI} is measured at the phrase
+level: a parent counts when at least one of the firm's phrases under it mentions generative AI, ChatGPT/GPT,
+large language models, OpenAI, foundation models, agentic AI or AI agents, copilots, or retrieval-augmented
+generation. \emph{Government guarantee / liquidity support} covers four parents: participation in government liquidity
+programs, the FDIC transaction account guarantee program, guarantee and guaranty schemes, and access to the
+discount window. The outcome is the average number of distinct theme parents per firm-year (firms without a hit
+count as zero), for all firms and for the most exposed industries (health care providers, travel and leisure,
+retailers, and drug and grocery stores for COVID-19; software and computer services for LLM; banks for government
+support). The calendar year is the year of the fiscal-year-end date. Shaded bands mark 2020--2022, 2023--2025 and
+2008--2009. Each panel has its own vertical axis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{events/theme_strict_all_panels.png}
+\caption{Strict-theme parents per firm-year, all firms versus high-relevance industries, 1993--2025.}
+\label{fig:theme_strict}
+\end{figure}
+
+\clearpage
+\input{sections/network}
+
 \end{document}
