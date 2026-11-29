@@ -154,32 +154,12 @@ $\ln(\text{Item 1 words})$ control; standard errors are clustered by firm.
 
 \input{tables/financial_dist}
 
-\section{Themes in Business Activities over Time}
+\section{Sectoral Shocks}
 
-Vertical axis is average parents count of each theme among all firms. 
-
-Each parent activity is assigned zero or more theme labels by an LLM judge that reads only the parent
-label (broad, generic parents receive no theme). Figure~\ref{fig:theme6} plots, by calendar year, the
-average number of distinct parents per firm-year that carry each theme: health, energy, AI, and the
-three ESG pillars (environment, social, governance), where a parent may carry several themes.
-Shaded bands mark relevant periods: the COVID-19 years (2020--2022) for health, the shale revolution
-(2008--2014) for energy, and the years after the release of ChatGPT (2023 onward) for AI. No band is
-shown for the ESG pillars. Each panel has its own vertical axis. Early years (1993--1995) rest on
-small samples, and 2025 is incomplete.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{events/theme6_parents_per_firm_by_year.png}
-\caption{Average number of theme-labelled parents per firm-year, 1993--2025.}
-\label{fig:theme6}
-\end{figure}
-
-\subsection{Strict Event Themes}
-
-Some of the movements in Figure~\ref{fig:theme6} reflect changes in 10-K disclosure rules rather than events
-(Item 1A risk factors leaving Item 1 in 2005, the human-capital disclosure requirement of Regulation S-K
-Item 101(c) in late 2020, and Item 1C cybersecurity leaving Item 1 in 2023). Figure~\ref{fig:theme_strict}
-therefore uses three narrowly defined themes tied to identifiable shocks. \emph{COVID-19} covers 33 hand-picked
+Figure~\ref{fig:theme_strict} tracks business activities tied to three identifiable shocks. The themes are
+narrowly defined so that their movements are not driven by changes in 10-K disclosure rules (Item 1A risk
+factors leaving Item 1 in 2005, the human-capital disclosure requirement of Regulation S-K Item 101(c) in late
+2020, and Item 1C cybersecurity leaving Item 1 in 2023). \emph{COVID-19} covers 33 hand-picked
 parents (remote and hybrid work, health screenings, hygiene and disinfection, contactless service, curbside
 pickup, virtual meetings, COVID-19 task forces, quarantine and pandemic sick leave, vaccination, contact
 tracing, and similar); human-resources, DEI and generic occupational health-and-safety parents are excluded
@@ -197,7 +177,7 @@ support). The calendar year is the year of the fiscal-year-end date. Shaded band
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{events/theme_strict_all_panels.png}
-\caption{Strict-theme parents per firm-year, all firms versus high-relevance industries, 1993--2025.}
+\caption{Sectoral shocks: theme parents per firm-year, all firms versus high-relevance industries, 1993--2025.}
 \label{fig:theme_strict}
 \end{figure}
 
