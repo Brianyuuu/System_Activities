@@ -17,7 +17,7 @@ All paths below are relative to `full_run/` unless absolute. Stata = StataMP
 | `analysis_primary/panel/strategy_news/strategy_news_main_v3_firm_year.csv`, `strategy_news_v3_firm_year.csv` | `firm_info/ravenpack_strategy_headlines` (Gemini 3.8 Flash, prompt v3) | input to step 1 |
 | `uniq_dist/firm_year_distance_top10_embedding.{csv,dta}` | PARCC `/vast/projects/mtranc/wharton/uniq_dist_20261123`: `s0_hits.py` -> `s1_vectors.py` -> `s3_top10.py` (`run3.sbatch`); local copies in `uniq_dist/code/` | distances use parent-activity embeddings, not Item 1 text; the .dta is a Stata import of the csv (no script) |
 | `uniq_dist/firm_year_distance_top10_embedding_np30.csv` | PARCC `uniq_dist/code/s4_top10_np30.py` (`run4.sbatch`) | peers recomputed among firms with n_parent > 30 in every year |
-| `theme_strict/plot/theme_strict_all_panels.png` | `theme_strict/codes/` (see `theme_strict/README.md`) | Section 6 Sectoral Shocks |
+| `theme_strict/plot/theme_strict_{covid,llm,gov_support}.png` (one figure each) | `theme_strict/codes/` (see `theme_strict/README.md`) | Section 6 Sectoral Shocks |
 | `fit/full_mapping/v4_w100/paper/*.png`, `fit/full_mapping/paper/network_section_v4.tex` | `fit/full_mapping/code/` v4 pipeline (see `fit/full_mapping/status.md` §0, §6) | Section 7 Activities Network figures and text (v4 only; v2 and older judges are in `fit/full_mapping/archive/`) |
 
 ### 1. Panel additions (only when the inputs change)
