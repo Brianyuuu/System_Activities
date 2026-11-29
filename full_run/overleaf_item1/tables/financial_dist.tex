@@ -3,7 +3,7 @@
 \centering
 \caption{Uniqueness and Financial Performance}
 \label{tab:dist_fin}
-{\small Panel regressions with firm and year fixed effects and the $\ln$(Item 1 words) control}\\[4pt]
+{\small Panel regressions with firm and year fixed effects and the activity-count control}\\[4pt]
 \begin{adjustbox}{max width=\linewidth, max totalheight=0.62\textheight}
 \begin{tabular}{lcccccccccc}
 \toprule
@@ -12,26 +12,26 @@
  & $t+1$ & $t+2$ & $t+1$ & $t+2$ & $t+1$ & $t+2$ & $t+1$ & $t+2$ & $t+1$ & $t+2$ \\
  & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
 \midrule
-\multicolumn{11}{l}{\textit{Panel A. $x$ = Distance to 5 closest peers (\texttt{dist\_top5}); one SD $\approx$ 0.06}} \\[2pt]
-Coefficient on $x$ & 0.0122 & 0.0168 & 0.0497 & 0.0308 & 0.0453 & 0.0561 & 0.0074 & 0.0440 & 0.3016$^{***}$ & 0.2702$^{***}$ \\
- & (0.0224) & (0.0221) & (0.0502) & (0.0552) & (0.0802) & (0.0823) & (0.0911) & (0.0942) & (0.0654) & (0.0676) \\
-One-SD effect (pp) & 0.07 & 0.10 & 0.28 & 0.18 & 0.26 & 0.32 & 0.04 & 0.25 & 1.70 & 1.53 \\
+\multicolumn{11}{l}{\textit{Panel A. $x$ = Distance to 10 closest peers, full sample; one SD $\approx$ 0.06}} \\[2pt]
+Coefficient on $x$ & 0.0586$^{**}$ & 0.0546$^{*}$ & 0.0454 & 0.0325 & 0.1677$^{*}$ & 0.1357 & 0.1452 & 0.1259 & 0.2056$^{**}$ & 0.1583$^{*}$ \\
+ & (0.0226) & (0.0222) & (0.0509) & (0.0556) & (0.0810) & (0.0824) & (0.0895) & (0.0917) & (0.0693) & (0.0704) \\
+One-SD effect (pp) & 0.35 & 0.33 & 0.27 & 0.20 & 1.01 & 0.82 & 0.87 & 0.76 & 1.24 & 0.96 \\
 Mean of $y$ (\%) & 3.52 & 3.66 & 18.47 & 18.39 & 10.63 & 11.14 & 1.70 & 2.30 & 12.38 & 11.24 \\
 Observations & 37,296 & 34,984 & 29,851 & 28,098 & 37,184 & 34,883 & 37,184 & 34,883 & 37,150 & 34,866 \\
 Firms & 2,309 & 2,219 & 2,089 & 2,004 & 2,306 & 2,215 & 2,306 & 2,215 & 2,304 & 2,214 \\
-Within $R^2$ & 0.0038 & 0.0027 & 0.0003 & 0.0003 & 0.0010 & 0.0005 & 0.0017 & 0.0009 & 0.0034 & 0.0010 \\
+Within $R^2$ & 0.0005 & 0.0004 & 0.0007 & 0.0005 & 0.0008 & 0.0007 & 0.0004 & 0.0003 & 0.0009 & 0.0025 \\
 \cmidrule(l){1-11}
 \addlinespace[4pt]
-\multicolumn{11}{l}{\textit{Panel B. $x$ = Distance to 10 closest peers (\texttt{dist\_top10}); one SD $\approx$ 0.06}} \\[2pt]
-Coefficient on $x$ & 0.0215 & 0.0204 & 0.0688 & 0.0502 & 0.0596 & 0.0475 & 0.0147 & 0.0228 & 0.3409$^{***}$ & 0.2906$^{***}$ \\
- & (0.0222) & (0.0220) & (0.0482) & (0.0528) & (0.0805) & (0.0834) & (0.0905) & (0.0946) & (0.0663) & (0.0693) \\
-One-SD effect (pp) & 0.13 & 0.12 & 0.41 & 0.30 & 0.36 & 0.29 & 0.09 & 0.14 & 2.05 & 1.76 \\
-Mean of $y$ (\%) & 3.52 & 3.66 & 18.47 & 18.39 & 10.63 & 11.14 & 1.70 & 2.30 & 12.38 & 11.24 \\
-Observations & 37,296 & 34,984 & 29,851 & 28,098 & 37,184 & 34,883 & 37,184 & 34,883 & 37,150 & 34,866 \\
-Firms & 2,309 & 2,219 & 2,089 & 2,004 & 2,306 & 2,215 & 2,306 & 2,215 & 2,304 & 2,214 \\
-Within $R^2$ & 0.0039 & 0.0028 & 0.0004 & 0.0003 & 0.0011 & 0.0005 & 0.0017 & 0.0008 & 0.0038 & 0.0012 \\
+\multicolumn{11}{l}{\textit{Panel B. $x$ = Distance to 10 closest peers, firms with $n_{\mathrm{parent}}>30$ in every year (peers recomputed within this sample); one SD $\approx$ 0.06}} \\[2pt]
+Coefficient on $x$ & 0.0914$^{**}$ & 0.0828$^{**}$ & 0.1125 & 0.0811 & 0.3062$^{**}$ & 0.2743$^{*}$ & 0.2922$^{**}$ & 0.2764$^{*}$ & 0.3445$^{***}$ & 0.2595$^{**}$ \\
+ & (0.0281) & (0.0280) & (0.0630) & (0.0689) & (0.0998) & (0.1081) & (0.1067) & (0.1178) & (0.0843) & (0.0858) \\
+One-SD effect (pp) & 0.52 & 0.47 & 0.63 & 0.46 & 1.73 & 1.55 & 1.65 & 1.56 & 1.94 & 1.46 \\
+Mean of $y$ (\%) & 3.61 & 3.75 & 18.72 & 18.64 & 10.49 & 11.01 & 1.69 & 2.31 & 12.59 & 11.41 \\
+Observations & 35,118 & 32,905 & 28,090 & 26,421 & 35,016 & 32,813 & 35,016 & 32,813 & 34,985 & 32,798 \\
+Firms & 2,189 & 2,105 & 1,976 & 1,897 & 2,186 & 2,100 & 2,186 & 2,100 & 2,184 & 2,099 \\
+Within $R^2$ & 0.0009 & 0.0007 & 0.0010 & 0.0007 & 0.0014 & 0.0012 & 0.0007 & 0.0007 & 0.0016 & 0.0028 \\
 \midrule
-Item 1 Words Control & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+Activity Count Control & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
 Firm fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
 Year fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
 \bottomrule
@@ -39,7 +39,7 @@ Year fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \
 \end{adjustbox}
 \\[4pt]
 \begin{minipage}{\linewidth}\footnotesize
-\textit{Notes.} Each cell is a separate regression of the financial ratio in year $t+1$ or $t+2$ on a peer-distance measure in year $t$ and $\ln(\text{Item 1 words})$ (log of the word count of the firm's Item 1, in year $t$; firm-years without an Item 1 text drop out), with firm and year fixed effects. Coefficients are raw (ratios in decimals; 0.01 = 1\%). Standard errors clustered by firm are in parentheses. One-SD effect is the coefficient times the standard deviation of the distance measure in the estimation sample, in percentage points of the ratio. Financial ratios are winsorized at the pooled 1st and 99th percentiles; $t+k$ outcomes are missing when year $t+k$ is not observed. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.
+\textit{Notes.} Each cell is a separate regression of the financial ratio in year $t+1$ or $t+2$ on a peer-distance measure in year $t$ and the number of distinct parent activities in year $t$ ($n_{\mathrm{parent}}$), with firm and year fixed effects. Panel A uses all firm-years. Panel B keeps only firms whose $n_{\mathrm{parent}}$ exceeds 30 in every year and recomputes each firm-year's 10 closest peers within that set of firms. Coefficients are raw (ratios in decimals; 0.01 = 1\%). Standard errors clustered by firm are in parentheses. One-SD effect is the coefficient times the standard deviation of the distance measure in the estimation sample, in percentage points of the ratio. Financial ratios are winsorized at the pooled 1st and 99th percentiles; $t+k$ outcomes are missing when year $t+k$ is not observed. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.
 \end{minipage}
 \end{table}
 \end{landscape}

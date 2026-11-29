@@ -22,10 +22,9 @@
 activities a firm reports in year $t$. Parent flows are \emph{parents entering} (parents in $t$ not
 in $t-1$) and \emph{parents exiting} (parents in $t-1$ not in $t$); flows are missing in a firm's
 first observed year and when year $t-1$ is not observed. Enter and exit shares divide the flow by
-$n_{\mathrm{parent}}$ in $t$. The difference-in-differences, event-study, and uniqueness regressions add $\ln(\text{Item 1 words})$ as a control, since
-longer business descriptions mechanically list more activities. This control is used in the
-difference-in-differences, event-study, and uniqueness and financial performance sections; the
-descriptive figures do not use it.
+$n_{\mathrm{parent}}$ in $t$. The difference-in-differences and event-study regressions add $\ln(\text{Item 1 words})$ as a control, since
+longer business descriptions mechanically list more activities. The descriptive figures do not use
+it; the uniqueness and financial performance section controls for $n_{\mathrm{parent}}$ instead.
 
 \section{Descriptive Evidence}
 
@@ -110,12 +109,6 @@ pre-event ($-6$ to $-2$) and post-event ($0$ to $+6$) coefficients are zero.
 \caption{Event study: Divestiture, with $\ln$(Item 1 words) control.}
 \label{fig:es_divest_sale}
 \end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{event_study/es_strategy_news_flows_combined.png}
-\caption{Event study: Strategy News, with $\ln$(Item 1 words) control.}
-\label{fig:es_strategy_news}
-\end{figure}
 
 \section{Parent Flows and Strategy News}
 
@@ -146,11 +139,16 @@ effects, with standard errors clustered by firm.
 \section{Uniqueness and Financial Performance}
 
 Table~\ref{tab:dist_fin} relates financial ratios in years $t+1$ and $t+2$ to how far a firm's
-business description lies from its closest peers in the same year. \texttt{dist\_top5} and
-\texttt{dist\_top10} are the average embedding distances between the firm's Item 1 text and its
-5 and 10 closest peers (larger values mean a more distinctive description). The regressions are plain
-firm-year panel regressions (no stacking) with firm and year fixed effects and the same
-$\ln(\text{Item 1 words})$ control; standard errors are clustered by firm.
+activity set lies from its closest peers in the same year. Each firm-year is represented by the sum of the
+Gemini embeddings of its parent activities (centered and weighted by $\sqrt{\text{idf}}$), normalized to unit
+length; the distance between two firm-years is one minus their cosine similarity, and the uniqueness measure
+is the average distance to the firm's 10 closest peers in the same year (larger values mean a more
+distinctive activity set). Panel A uses the full sample. Firm-years with very few parent activities, often
+the result of incomplete Item 1 extraction, are noisy and produce spuriously large distances; Panel B
+therefore keeps the 2{,}363 firms (of 2{,}494) whose $n_{\mathrm{parent}}$ exceeds 30 in every year and
+recomputes the 10 closest peers within this set. The regressions are plain
+firm-year panel regressions (no stacking) with firm and year fixed effects, controlling for
+the number of parent activities $n_{\mathrm{parent}}$ in year $t$; standard errors are clustered by firm.
 
 \input{tables/financial_dist}
 

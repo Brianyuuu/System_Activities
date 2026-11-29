@@ -1,0 +1,186 @@
+%======================================================================
+\section{Activities Network}
+%======================================================================
+% Source: fit/full_mapping/paper/network_section.tex (copied in by codes/build_overleaf.py).
+% Figures: fit/full_mapping/{v2,v4}_w100/paper/*.png  (code/plot.py --v2|--v4 --w100 --paper)
+
+This section maps how the activities a firm describes in Item 1 of its 10-K hang together. We
+show Southwest Airlines (LUV) in fiscal 2005, 2015 and 2025, and Delta Air Lines (DAL), Walt
+Disney (DIS) and Netflix (NFLX) in fiscal 2015.
+
+\paragraph{Construction.} Each activity phrase in Item 1 is mapped to a parent activity, and we
+locate the sentence it comes from. Item 1 is cleaned by deletion only: tables, page numbers,
+``Table of Contents'' lines and trademark marks are removed. Two mapped sentences are
+\emph{linked} if at most 100 words separate them in the cleaned text. Words that contain a digit,
+and US city, US state and country names, are not counted. A \emph{segment} is a chain of linked
+sentences. A \emph{bridge} is a parent that appears in two or more segments. Gemini 3.8 Flash
+labels each bridge as specific or general:
+\begin{itemize}
+  \item \textbf{v2} uses a strategy prompt (the ``Sonnet 2.0'' prompt). A bridge is specific if
+        the firm's own phrases and sentences under it reveal a choice about how the firm competes
+        or creates value.
+  \item \textbf{v4} uses a label prompt. A bridge is specific if the parent label names a
+        concrete mechanism rather than a generic business function.
+\end{itemize}
+A specific bridge stays one node and joins its segments into one group. A general bridge is split
+into one node per segment. Nodes are parents. Edges have weight 2 for parents in the same sentence
+and 1 for parents in two linked sentences, summed. A \emph{group} is a connected component.
+
+\paragraph{Reading the figures.} Each coloured cluster is a group that spans several segments.
+Grey clusters are single-segment islands. Nodes with a black ring are specific bridges. In each
+panel, the 12 specific bridges that span the most segments are labelled, with the number of
+segments in parentheses. Gemini 3.8 Flash names each group from the group's own sentences.
+
+\begin{table}[H]
+\centering
+\caption{Activities networks under the 100-word rule.}
+\label{tab:network}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & & & & & \multicolumn{2}{c}{v2} & \multicolumn{2}{c}{v4} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Firm-year & Words & Mapped sent. & Segments & Bridges & Specific & Groups & Specific & Groups \\
+\midrule
+LUV 2005 & 3{,}539 & 24 & 6 & 7 & 7 & 4 & 3 & 5 \\
+LUV 2015 & 10{,}311 & 73 & 15 & 26 & 14 & 9 & 11 & 9 \\
+LUV 2025 & 14{,}639 & 112 & 20 & 80 & 70 & 6 & 32 & 7 \\
+\midrule
+DAL 2015 & 6{,}212 & 46 & 8 & 31 & 28 & 1 & 13 & 3 \\
+DIS 2015 & 9{,}429 & 123 & 17 & 144 & 142 & 3 & 78 & 3 \\
+NFLX 2015 & 1{,}075 & 9 & 4 & 3 & 3 & 3 & 2 & 3 \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\parbox{0.95\linewidth}{\footnotesize Words: words in the cleaned Item 1. Segments and bridges
+depend only on the 100-word rule, so they are the same in v2 and v4. Specific: bridges labelled
+specific. Groups: connected components of the network, islands included.}
+\end{table}
+
+%----------------------------------------------------------------------
+\subsection{v2: strategy prompt}
+%----------------------------------------------------------------------
+
+The strategy prompt labels almost every bridge specific: all 7 bridges for LUV 2005, 70 of 80 for
+LUV 2025, 28 of 31 for DAL and 142 of 144 for DIS. Bridges therefore join most segments into a
+single core (Figures~\ref{fig:net_v2_luv_2005}--\ref{fig:net_v2_nflx_2015}).
+\begin{itemize}
+  \item \textbf{LUV.} The core grows from 54\% of mapped sentences in 2005 and 53\% in 2015 to
+        94\% in 2025. In 2005 and 2015 several topics stand apart from the core: kiosks, the
+        reservation system, TSA screening and insurance. By 2025 the remaining islands are
+        aircraft modifications, environmental remediation, data protection, AI governance and
+        insurance.
+  \item \textbf{DAL.} DAL collapses into one group. Generic labels such as \emph{operate
+        facilities}, \emph{manage contracts} and \emph{own assets} are labelled specific, and
+        they tie the Monroe refinery and fuel segments to the airline business.
+\end{itemize}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v2/LUV_2005.png}
+\caption{v2: Southwest Airlines, fiscal 2005, Item 1 activities network.}
+\label{fig:net_v2_luv_2005}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v2/LUV_2015.png}
+\caption{v2: Southwest Airlines, fiscal 2015, Item 1 activities network.}
+\label{fig:net_v2_luv_2015}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v2/LUV_2025.png}
+\caption{v2: Southwest Airlines, fiscal 2025, Item 1 activities network.}
+\label{fig:net_v2_luv_2025}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v2/DIS_2015.png}
+\caption{v2: Walt Disney, fiscal 2015, Item 1 activities network. In the largest group, colour marks the Disney reporting segment: blue = Media Networks, orange = Parks and Resorts, green = Studio Entertainment, yellow = Consumer Products, pink = Interactive.}
+\label{fig:net_v2_dis_2015}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v2/DAL_2015.png}
+\caption{v2: Delta Air Lines, fiscal 2015, Item 1 activities network.}
+\label{fig:net_v2_dal_2015}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v2/NFLX_2015.png}
+\caption{v2: Netflix, fiscal 2015, Item 1 activities network.}
+\label{fig:net_v2_nflx_2015}
+\end{figure}
+
+\end{landscape}
+
+\clearpage
+%----------------------------------------------------------------------
+\subsection{v4: label prompt}
+%----------------------------------------------------------------------
+
+The label prompt is stricter: 3 of 7 bridges for LUV 2005, 32 of 80 for LUV 2025, 13 of 31 for
+DAL and 78 of 144 for DIS (Figures~\ref{fig:net_v4_luv_2005}--\ref{fig:net_v4_nflx_2015}).
+\begin{itemize}
+  \item \textbf{LUV.} The network has 5 groups in 2005, 9 in 2015 and 7 in 2025, and its core
+        grows from 29\% to 75\% to 92\% of mapped sentences. The 2005 core is point-to-point
+        low-fare service. By 2025 the core also covers fare products, loyalty and card rewards,
+        alliances, travel packages and onboard amenities. New islands appear in 2025: Boeing MAX
+        delivery amendments, data protection and AI governance.
+  \item \textbf{DAL.} DAL splits into three groups: the route network with alliances and
+        ancillary businesses, fuel supply with the Monroe refinery and the CRAF program, and
+        fleet fuel efficiency.
+  \item \textbf{DIS and NFLX.} The structure is the same as under v2. The 100-word rule, not
+        the labels, determines it.
+\end{itemize}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v4/LUV_2005.png}
+\caption{v4: Southwest Airlines, fiscal 2005, Item 1 activities network.}
+\label{fig:net_v4_luv_2005}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v4/LUV_2015.png}
+\caption{v4: Southwest Airlines, fiscal 2015, Item 1 activities network.}
+\label{fig:net_v4_luv_2015}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v4/LUV_2025.png}
+\caption{v4: Southwest Airlines, fiscal 2025, Item 1 activities network.}
+\label{fig:net_v4_luv_2025}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v4/DIS_2015.png}
+\caption{v4: Walt Disney, fiscal 2015, Item 1 activities network. In the largest group, colour marks the Disney reporting segment: blue = Media Networks, orange = Parks and Resorts, green = Studio Entertainment, yellow = Consumer Products, pink = Interactive.}
+\label{fig:net_v4_dis_2015}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v4/DAL_2015.png}
+\caption{v4: Delta Air Lines, fiscal 2015, Item 1 activities network.}
+\label{fig:net_v4_dal_2015}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{network/v4/NFLX_2015.png}
+\caption{v4: Netflix, fiscal 2015, Item 1 activities network.}
+\label{fig:net_v4_nflx_2015}
+\end{figure}
+
+\end{landscape}
