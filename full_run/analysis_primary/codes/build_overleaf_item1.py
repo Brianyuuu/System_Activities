@@ -121,6 +121,8 @@ def main():
         shutil.copy(p, PROJ / "figures/network/v4")
     (PROJ / "sections").mkdir(exist_ok=True)
     shutil.copy(tu.NET / "paper/network_section_v4.tex", PROJ / "sections/network.tex")
+    # First page: pipeline overview; text = full_run/status/intro_pipeline.tex (mirrors intro_pipeline.md)
+    shutil.copy(PROJ.parent / "status/intro_pipeline.tex", PROJ / "sections/pipeline.tex")
     (PROJ / "figures/events").mkdir(parents=True, exist_ok=True)
     for f in ("covid", "llm", "gov_support"):   # Section 6: one figure per shock (theme_strict/codes/plot_themes.py)
         shutil.copy(PROJ.parent / f"theme_strict/plot/theme_strict_{f}.png", PROJ / "figures/events")
@@ -159,6 +161,9 @@ def main():
 \begin{{document}}
 \maketitle
 
+\input{{sections/pipeline}}
+
+\clearpage
 \noindent Business positioning is measured by $n_{{\mathrm{{parent}}}}$, the number of distinct parent
 activities a firm reports in year $t$. Parent flows are \emph{{parents entering}} (parents in $t$ not
 in $t-1$) and \emph{{parents exiting}} (parents in $t-1$ not in $t$); flows are missing in a firm's

@@ -1,0 +1,55 @@
+% Source for overleaf_item1/sections/pipeline.tex (copied by analysis_primary/codes/build_overleaf_item1.py).
+% Text mirrors full_run/status/intro_pipeline.md; technical details in full_run/status/full_pipeline.md.
+\section*{Measuring Firm Activities from 10-K Filings}
+\addcontentsline{toc}{section}{Measuring Firm Activities from 10-K Filings}
+
+We turn 10-K business descriptions into a firm-year panel of activities. Each activity is a short
+action--object phrase, mapped to a common taxonomy of activity categories (``parents'').
+
+\paragraph{1. Item 1 text.} For each firm-year we select one original 10-K from WRDS. Item 1 runs from the
+``Item 1. Business'' heading to the next Item 1A or Item 2 heading; table-of-contents entries and in-text
+citations do not count as headings. The boundary is located by two independent methods, a DOM parser for
+HTML filings and a regex/plain-text locator for text filings, and is accepted when they agree on at least
+97\% of the text. Disagreements are resolved by LLM review with human spot checks. Only contiguous Item 1
+text is kept, so filings that incorporate Item 1 by reference or replace it with a cross-reference index
+are excluded. For firms whose Item 1 points readers to the MD\&A, an LLM classifies each pointer sentence,
+and a supplement keeps only verbatim Item 7 passages that are genuine business content not already in
+Item 1. The store holds about 40{,}900 10-Ks.
+
+\paragraph{2. Activity phrases.} Item 1 is split into target clauses, each sent to DeepSeek with its
+preceding context. For each clause the model identifies the actor and says whether the clause describes an
+activity. Only activities of the focal firm and its controlled units are kept. A second audit drops
+financial facts, counts, one-off events and routine administration. Each remaining activity is rewritten as
+a concise verb phrase and atomized into simple action--object phrases. A final audit checks every atom
+against its source sentence: it must be supported by the text, performed by the firm, and ongoing. A rule
+then removes generic phrases such as ``provide services''.
+
+\paragraph{3. Taxonomy discovery.} Parents are built from a sample of phrases that covers every industry: at
+least 10\% of firms (and at least two) and 5\% of firm-years per industry. In the first round, phrases are
+grouped by their action, and within each group an LLM combines phrases that describe the same activity into
+a parent and gives it a label. Later rounds add new phrases in three steps. First, each new phrase is
+compared with the existing parents of the same action, and it joins a parent only if a strict verifier
+confirms that the parent describes exactly the same activity. Second, the phrases that do not join any
+parent are grouped by the LLM into new parents. Third, each new parent is compared with similar existing
+parents, and its phrases are moved into an existing parent when they turn out to describe the same
+activity. For example, ``establish the frequent flyer program'' (American Airlines, 1996) joins the
+existing parent ``establish customer loyalty or frequent flyer incentive programs,'' while ``coordinate
+shipments according to each construction phase'' (SiteOne, 2017) matches no existing parent and starts a
+new one, ``coordinate shipment activities.''
+
+\paragraph{4. Deduplication of parents.} Parents are embedded, and highly similar pairs are judged by an LLM,
+which merges and renames them or keeps them apart. Merges are not chained, and broad merges were reviewed by hand. This gives a catalog of 21{,}713 parents labelled as action + object.
+
+\paragraph{5. Assignment.} Embedding recall keeps the parents that score above 0.33 within each phrase's top
+1{,}000. A locally hosted Qwen model screens these pairs, one parent with up to 32 phrases per request. The
+pairs it keeps are combined with each phrase's top-30 parents from two embedding models, so that pairs missed by recall or screening can still be reviewed. Gemini then reviews the combined set twice, once with
+the parent fixed and once with the phrase fixed, and a pair is accepted only if both reviews accept it.
+Accepted parents are also credited to other years of the same firm in which the source sentence appears
+verbatim.
+
+\paragraph{6. Co-occurrence deduplication.} Parents that often appear together in the same firm-years
+(Jaccard $\geq 0.5$) are reviewed for merging. The rule is to merge parents that are the same class of
+activity even when their scope differs, and to keep apart opposite directions (buy vs.\ sell) and distinct
+functions (market vs.\ distribute). Connected components are cut so that no rejected pair ends up merged.
+The final taxonomy has 19{,}414 parents. Firm-year matrices built on it give, for each firm-year, the
+activity count, entries and exits, activities new to the corpus, and distance to industry peers.

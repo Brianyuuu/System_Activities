@@ -29,7 +29,7 @@ L = [r"\begin{table}[H]", r"\centering", r"\caption{Parent Flows and Mainstream 
      r"\begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}", rf"\begin{{tabular}}{{l{'c' * n}}}", r"\toprule",
      " & " + " & ".join(f"({i})" for i in range(1, n + 1)) + r" \\",
      " & " + " & ".join(r["lab"] for r in rows) + r" \\", r"\midrule",
-     "Strategy news (mainstream) & " + " & ".join(tu.coef_cell(r['b'], r['p'], r['dec']) for r in rows) + r" \\",
+     "Strategy news (mainstream media) & " + " & ".join(tu.coef_cell(r['b'], r['p'], r['dec']) for r in rows) + r" \\",
      " & " + " & ".join(f"({r['se']:.{r['dec']}f})" for r in rows) + r" \\",
      "Mean of $y$ without strategy news & " + " & ".join(tu.num(r['mean0'], r['dec']) for r in rows) + r" \\",
      "Observations & " + " & ".join(f"{r['N']:,}" for r in rows) + r" \\",

@@ -55,6 +55,7 @@ The Overleaf token lives only in `~/.zshrc` as `OVERLEAF_TOKEN`.
 
 | overleaf_item1 section | Code (step) |
 |---|---|
+| First page (unnumbered): Measuring Firm Activities from 10-K Filings | `status/intro_pipeline.tex` (text mirrors `status/intro_pipeline.md`; copied to `sections/pipeline.tex` by the build) |
 | 1 Descriptive Evidence | 2.1 |
 | 2 Stacked DiD, Table 1 (with / without Item 1 control) | 2.2 |
 | 3 Event Studies (CEO, large M&A, activism, divestiture) | 2.3 |
